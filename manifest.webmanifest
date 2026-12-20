@@ -1,7 +1,7 @@
 {
   "name": "ITRF2020 Velocity & Drift Estimator",
   "short_name": "ITRF2020",
-  "description": "Estimator kecepatan lempeng dan titik ITRF2020 (NNR-MORVEL56, stasiun BIG INA-CORS).",
+  "description": "Estimasi kecepatan titik dan drift koordinat dari ITRF2020-u2025 GNSS SSC, dengan model lempeng ITRF2020-PMM dan NNR-MORVEL56, geometri PB2002, dan peta kecepatan Asia Tenggara.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
