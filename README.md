@@ -2,7 +2,7 @@
 
 Jolotundo Research Observatory · Geodesy
 
-Aplikasi satu berkas HTML (±1,9 MB, tanpa server, tanpa permintaan jaringan) untuk dua hal:
+Aplikasi satu berkas HTML (±2,2 MB, tanpa server, tanpa permintaan jaringan) untuk dua hal:
 
 1. **Kecepatan lokal** di sebuah titik (E, N, U dalam mm/th) dari interpolasi stasiun GNSS ITRF2020-u2025.
 2. **Drift koordinat linear** antara dua epoch (cm), termasuk selisih kerangka ITRF2008 → ITRF2020.
@@ -27,6 +27,7 @@ Alamat: `https://rakawi182.github.io/ITRF2020/`
 - Drift: ΔEast, ΔNorth, Total horizontal (cm), azimut, dan *Indicative spread (1σ)*; plus selisih ITRF2008 − ITRF2020 (mm).
 - Kartu PMM: kecepatan model lempeng di titik, dan residual stasiun − PMM (tabel Obs/PMM/Δ per stasiun).
 - Plate geometry (PB2002): lempeng di titik, batas terdekat beserta tipenya, dan jarak ke batas (km), dengan peringatan bila kurang dari 100 km.
+- **ITRF2020 coordinates, XYZ (GRS80)**: koordinat Cartesian titik pada epoch awal dan akhir (tinggi elipsoid h dapat diisi; kecepatan interpolasi), beserta φ, λ, h. Untuk stasiun SSC (terdekat atau ID pilihan): X(t) = X(t₀) + V·(t − t₀) + PSD + musiman (CM) pada epoch yang dipilih, tabel stasiun yang dipakai, **Copy XYZ report** dan **Download CSV** (`itrf2020_xyz.csv`). Di layar sempit tabel tampil bertumpuk.
 - Plate map: peta kanvas interaktif (geser, zoom, pinch, hover/tap untuk detail).
 - Stations considered: tabel stasiun (jarak, vE, vN, vU, bobot, status used/rejected/skipped) dan diagram geometri azimuthal equidistant dengan vektor kecepatan.
 - Calculation trace: jejak perhitungan lengkap.
@@ -44,7 +45,8 @@ Alamat: `https://rakawi182.github.io/ITRF2020/`
 | Drift | Linear murni: kecepatan × Δt. |
 | Spread | Simpangan baku kecepatan stasiun berbobot jarak × Δt. Indikator heterogenitas lokal, **bukan** ketidakpastian formal. |
 | ITRF2008 → ITRF2020 | Transformasi 14 parameter pada epoch 2015.0 (T = 0,2; 1,0; 3,3 mm; D = −0,29 ppb; laju 0,0; −0,1; 0,1 mm/th; 0,03 ppb/th; rotasi nol). SRGI2013 setara ITRF2008 epoch 2012.0. |
-| BIG INA-CORS | 18 stasiun Jawa Timur, SRGI2013 epoch 2021.0 (berbasis ITRF2008), dicampur apa adanya; matikan opsi untuk solusi ITRF2020 murni. |
+| BIG INA-CORS | 18 stasiun Jawa Timur, SRGI2013 epoch 2021.0 (berbasis ITRF2014/IGb14; realisasi awal epoch 2012.0 berbasis ITRF2008), kecepatan dibulatkan 1 mm/th, dicampur apa adanya. Selisih ITRF2014 − ITRF2020 (±1–3 mm, maks. 0,2 mm/th) lebih kecil dari presisi itu dan tidak dikoreksi. Matikan opsi untuk solusi ITRF2020 murni. |
+| Koordinat XYZ | Titik: (φ, λ, h) → XYZ elipsoid GRS80, kecepatan interpolasi ditambahkan hingga epoch akhir; suku PSD dan musiman tidak diinterpolasi. Stasiun: model IERS ITRS Center dengan t₀ = 2020.0 dari berkas SSC ITRF2020-u2025. CORS BIG tidak termasuk ITRF2020 sehingga tidak tersedia di panel ini. |
 
 ### Model lempeng (71 pilihan di dropdown)
 
@@ -70,6 +72,7 @@ Alamat: `https://rakawi182.github.io/ITRF2020/`
 - NNR-MORVEL56, Tabel 1–2: Argus, Gordon & DeMets (2011)
 - ITRF2020-u2025 GNSS SSC (1.364 stasiun unik)
 - BIG INA-CORS Jawa Timur, SRGI2013 epoch 2021.0 (18 stasiun)
+- Posisi, PSD, dan suku musiman XYZ: ITRF2020-u2025 (IERS ITRS Center, IGN)
 - Poligon dan batas lempeng PB2002: Bird (2003), *Geochem. Geophys. Geosyst.* 4(3), 1027; GeoJSON oleh Hugo Ahlenius / Nordpil, Open Data Commons Attribution License v1.0
 - Garis pantai: Natural Earth 10m (domain publik)
 - Relief: NOAA ETOPO 2022 (60 arc-second)
